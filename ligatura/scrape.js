@@ -38,17 +38,28 @@
     // The new operation normally appends to the ink already sampled.
     // Undo, restyling, or a changed welded stroke invalidates the prefix.
     const append = size===1000 && lastSheet && runs.length>=previous.length &&
+      !runs.slice(previous.length).some(r=>r.flow?.loss?.some(c=>c.index<previous.length)) &&
       previous.every((run,i)=>runs[i]===run);
     if (append && runs.length===previous.length) return lastContact;
     const sheet=append ? lastSheet : surface(size);
     let local;
+    const holes=[];
+    for(const [i,r] of runs.entries()){
+      for(const change of r.flow?.loss||[])(holes[change.index]??=[]).push(...change.paths);
+      if(r.flow?.resist?.length)(holes[i]??=[]).push(...r.flow.resist);
+    }
     for (let i=append ? previous.length : 0;i<runs.length;i++) {
-      const run=runs[i];
-      if (run.brush.mode === 'monotype' || run.brush.mode === 'coral' || run.strokes?.[0]?.reservoir) {
+      const run=runs[i],tone=Math.pow(run.brush.strength??1,.86);
+      for(const rim of run.flow?.rim||[])stamp(sheet,rim);
+      if(!tone)continue;
+      if (tone<1 || holes[i] || run.brush.mode === 'monotype' || run.brush.mode === 'coral' || run.strokes?.[0]?.reservoir) {
         local ??= surface(size);
         local.clearRect(0,0,size,size);
-        for (const path of run.paths) stamp(local,path);
+        for (const path of run.paths) stamp(run.under && path.knockout?sheet:local,path);
+        for(const cut of holes[i]||[])stamp(local,{...cut,knockout:true});
+        sheet.globalAlpha=tone;
         sheet.drawImage(local.canvas,0,0);
+        sheet.globalAlpha=1;
       } else {
         // Shadows and reflections carry no pigment.
         for (const path of run.magnetic?.contact ?? run.paths) stamp(sheet,path);
@@ -179,5 +190,5 @@
     }
     return paths;
   }
-  globalThis.InkScraper = {layers,contact};
+  globalThis.InkScraper = {layers,contact,stamp};
 })();

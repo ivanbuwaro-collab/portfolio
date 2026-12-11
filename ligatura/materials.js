@@ -1,8 +1,7 @@
 /* All materials share the editable nib outline and the same print geometry. */
 (() => {
   'use strict';
-
-  const defs = ChromeInk.defs;
+  const defs='';
   function attributes(edge) {
     const width = Number.isFinite(Number(edge)) ? Number(edge) : 2.2;
     return {fill:'none', stroke:'#17171a', 'stroke-width':width, filter:'none',
@@ -27,26 +26,20 @@
     return base.concat(InkBlow.layers(stroke,edge,amount,contact,inkStyle).filter(layer=>!layer.knockout));
   }
   function layers(d, mode, edge, amount, wetness, baseGrain) {
-    if (isTexture(mode)) return InkFacets.layers(wetness.strokes[0],mode,edge,amount,wetness.contact,wetness.progress);
     if (mode === 'flat') return FlatInk.layers(wetness.strokes[0],edge,amount,wetness.openLast);
     if (mode === 'viscous') return Viscous.layers(wetness.strokes,edge,amount,wetness);
-    if (mode === 'coral') return CoralInk.layers(wetness.strokes[0],edge,amount,wetness);
     if (mode === 'blow') return blownInk(wetness.strokes[0],edge,amount,wetness.contact,wetness.inkStyle);
     if (mode === 'monotype') return Monotype.layers(wetness.strokes,edge,amount,wetness);
     if (mode === 'scrape') return InkScraper.layers(wetness.strokes[0],edge,amount,wetness.contact);
     if (mode === 'fold') {
       const {strokes,openLast} = wetness;
-      if(strokes[0].testStrip) return InkFacets.strip(strokes[0],openLast);
       return [...FoldBody.layers(strokes,edge), ...FoldSpray.layers(strokes,amount,{openLast})];
     }
-    if (mode === 'dip' && amount > 0) {
-      return DipInk.layers(d,edge,amount,wetness,baseGrain);
-    }
+
+    if (mode==='ink') return SolidInk.layers(d,edge,amount,wetness?.strokes,wetness?.openLast);
     if (mode === 'washi' && amount > 0) return WashiInk.layers(d,edge,amount,wetness,baseGrain);
-    if (mode === 'washi' || mode === 'dip') { mode = 'ink'; amount = baseGrain ?? .72; }
+    if (mode === 'washi') { mode = 'ink'; amount = baseGrain ?? .72; }
     if (mode === 'dry') return DryPen.layers(d,edge,amount).concat(Tines.print(wetness?.strokes,edge,amount,mode));
-    if (mode === 'sheen') return SheenInk.layers(d,edge,amount,wetness);
-    if (mode === 'chrome') return ChromeInk.layers(d,edge,amount,wetness);
     if (!amount) return [{d, ...attributes(edge)}];
     const {body, veil, flecks} = InkGrain.render(d,edge,amount);
     return [
@@ -69,12 +62,13 @@
       }
     });
   }
-  function isTexture(mode) { return mode==='water' || mode==='agate' || mode==='frost'; }
-  function editsInk(mode) { return mode === 'scrape' || mode === 'blow' || isTexture(mode); }
+
+
+  function editsInk(mode) { return mode==='blow'||mode==='scrape'; }
   // A textured nib opens its own impression. A paper tool cuts into earlier ink.
   // Keep these holes transparent over older marks and on a transparent export.
   function paintPrint(group, paths, mode, id) {
-    if (!paths.some(path => path.knockout) && (!editsInk(mode) || mode === 'frost')) {
+    if (!paths.some(path => path.knockout) && !editsInk(mode)) {
       paintLayers(group,paths);
       return null;
     }
@@ -127,5 +121,5 @@
   function markup(d, mode, edge, amount, wetness, baseGrain) {
     return markupLayers(layers(d,mode,edge,amount,wetness,baseGrain));
   }
-  globalThis.SigilFinish = {defs, editsInk, isTexture, layers, paint, markup, paintLayers, paintPrint, markupLayers};
+  globalThis.SigilFinish = {defs, editsInk, layers, paint, markup, paintLayers, paintPrint, markupLayers};
 })();

@@ -362,5 +362,5 @@
     last={d,edge,amount,wetness,baseGrain,result};
     return result;
   }
-  globalThis.WashiInk={layers,contours:paths};
+  globalThis.WashiInk={layers,contours:paths,veins};
 })();

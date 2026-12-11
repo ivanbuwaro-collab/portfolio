@@ -1,24 +1,5 @@
-/* Two replayable studies, built from the same events as the drawing surface. */
 (() => {
   'use strict';
-  function mark(mode,width,amount,start,curves=[],edge=2.2) {
-    const s=PenGesture(24,start,curves);
-    s.brush={mode,width,edge,amount,grain:.72};
-    return s;
-  }
-  function sweep(y) {
-    const s=mark('fold',144,.08,[64,y+99,.06,1.22],[
-      [184,y+48,306,y-30,428,y-26,1,.62],
-      [614,y-18,743,y+24,936,y-80,.045,1.25]]);
-    s.testStrip=true;
-    return s;
-  }
-  const water = mark('water',151,.92,[395,173,.66,.3],[],2.4);
-  const agate = mark('agate',157,.98,[284,453,.4,.7],[
-    [348,420,401,412,489,425,.5,.42],[567,436,597,447,671,436,.4,.9]],2.28);
-  const frost = mark('frost',211,.85,[454,781,.8,.51],[[444,756,435,709,404,599,.2,.95]],2.35);
-  const frost2 = mark('frost',128,.71,[683,810,.8,.5],[[694,808,704,761,738,675,.26,.93]],1.7);
-  globalThis.textureStudy={name:'Фактуры',strokes:[sweep(197),water,sweep(458),agate,sweep(826),frost,frost2]};
   // A crescent, a deflection and a deliberate flick. The sheet preserves
   // the original input times, including the acceleration of the last gesture.
   function jet(i) {

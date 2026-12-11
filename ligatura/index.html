@@ -4,44 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a1b18">
-  <meta name="description" content="Нарисуй свой знак пальцем, мышью или пером. Попробуй двойные чернила, выдувание туши и магнитную стружку. Сохрани рисунок в PNG или SVG.">
-  <title>Ligatura — студия киберсигилов</title>
+  <meta name="description" content="Рисуй тушью прямо в браузере. Складное перо, жёсткий ворс и впитывающая бумага. Экспорт в SVG и PNG.">
+  <title>Ligatura — тушь и бумага</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231a1b18'/%3E%3Cpath d='M8 53 Q29 36 42 5 Q40 28 57 17 Q38 36 30 58 Q32 35 8 53Z' fill='%23d5f685'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="studio.css?v=19">
+  <link rel="stylesheet" href="studio.css?v=26">
   <script defer src="vendor/polygon-clipping.min.js"></script>
-  <script defer src="engine.js?v=17"></script>
-  <script defer src="specimens.js?v=17"></script>
-  <script defer src="paper-studies.js?v=17"></script>
-  <script defer src="dip-study.js?v=17"></script>
-  <script defer src="fold-study.js?v=17"></script>
-  <script defer src="ink.js?v=17"></script>
-  <script defer src="tines.js?v=17"></script>
-  <script defer src="ink-water.js?v=17"></script>
-  <script defer src="washi.js?v=17"></script>
-  <script defer src="dip-load.js?v=18"></script>
-  <script defer src="dip-ink.js?v=18"></script>
-  <script defer src="dry.js?v=17"></script>
-  <script defer src="sheen.js?v=17"></script>
-  <script defer src="reservoir.js?v=17"></script>
-  <script defer src="fold-body.js?v=17"></script>
-  <script defer src="fold-spray.js?v=17"></script>
-  <script defer src="viscous.js?v=17"></script>
-  <script defer src="monotype.js?v=17"></script>
-  <script defer src="coral.js?v=17"></script>
-  <script defer src="scrape.js?v=17"></script>
-  <script defer src="blow.js?v=17"></script>
-  <script defer src="ink-study.js?v=17"></script>
-  <script defer src="flat.js?v=17"></script>
-  <script defer src="texture-study.js?v=17"></script>
-  <script defer src="water.js?v=17"></script>
-  <script defer src="frost.js?v=17"></script>
-  <script defer src="facets.js?v=17"></script>
-  <script defer src="magnet.js?v=17"></script>
-  <script defer src="light.js?v=17"></script>
-  <script defer src="chrome.js?v=17"></script>
-  <script defer src="materials.js?v=17"></script>
-  <script defer src="gestures.js?v=17"></script>
-  <script defer src="app.js?v=19"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="paper-studies.js"></script>
+  <script defer src="fold-study.js"></script>
+  <script defer src="ink.js"></script>
+  <script defer src="solid.js"></script>
+  <script defer src="tines.js"></script>
+  <script defer src="ink-water.js"></script>
+  <script defer src="washi.js?v=21"></script>
+  <script defer src="dry.js"></script>
+  <script defer src="fold-body.js"></script>
+  <script defer src="fold-spray.js"></script>
+  <script defer src="viscous.js"></script>
+  <script defer src="monotype.js"></script>
+  <script defer src="scrape.js?v=21"></script>
+  <script defer src="blow.js"></script>
+  <script defer src="flat.js"></script>
+  <script defer src="texture-study.js"></script>
+  <script defer src="materials.js"></script>
+  <script defer src="gestures.js"></script>
+  <script defer src="sizing.js?v=22"></script>
+  <script defer src="paper-stock.js?v=25"></script>
+  <script defer src="flow.js?v=23"></script>
+  <script defer src="app.js?v=26"></script>
 </head>
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,7 +47,7 @@
   </svg>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="identity"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg><span class="brand-name" lang="la">Ligatura</span><span class="studio-label">Студия киберсигилов</span></div>
+      <div class="identity"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg><span class="brand-name" lang="la">Ligatura</span><span class="studio-label">Тушь и бумага</span></div>
       <button id="help" type="button" aria-label="Как рисовать" title="Как рисовать" aria-haspopup="dialog" aria-controls="guide"><span aria-hidden="true">?</span><span>Как рисовать</span></button>
       <div class="export-wrap">
         <button id="export" class="export-button" type="button" aria-expanded="false" aria-controls="exportMenu"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Экспорт</span></button>
@@ -72,11 +62,12 @@
     <form method="dialog">
       <h2 id="guideTitle">Как рисовать</h2>
       <button type="submit" aria-label="Закрыть" class="guide-close" autofocus>×</button>
-      <p><b>Начни с петли.</b> Проведи пальцем, мышью или пером по светлому листу. Замедлись на повороте и резко вытяни кончик.</p>
-      <p><b>Смени кисть.</b> Уже нарисованные линии сохранятся. Попробуй «Складное перо» для брызг или «Двойные чернила» для красной линии вдоль чёрной.</p>
-      <p><b>Поиграй с тушью.</b> Оставь мазок «Плотной тушью». Коснись его «Водой» или выбери «Выдувание» и потяни тушь за край.</p>
-      <p><b>Посмотри образец.</b> «Ход пера» покажет, как сделан рисунок. Кнопка «К рисунку» вернёт твою работу. Стрелка влево отменит последний шаг, даже очистку листа.</p>
-      <p><b>Сохрани знак.</b> Через «Экспорт» скачай прозрачный PNG или векторный SVG. Черновик хранится только в этом браузере.</p>
+      <p><b>Начни со складного пера.</b> Нарисуй петлю пальцем, мышью или стилусом. Замедлись на повороте и резко вытяни кончик. Первый штрих заменит образец.</p>
+      <p><b>Попробуй разбавленную тушь.</b> Проведи линию и задержи перо на повороте. В этом месте тушь разойдётся по волокнам. Ползунком «Растекание» можно менять размер пятна.</p>
+      <p><b>Подбери бумагу и тон.</b> Под листом можно сменить бумагу для всего рисунка. Насыщенность задаёт тон следующего штриха и запоминается у каждой кисти.</p>
+      <p><b>Потяни за край мазка.</b> «Выдувание» вытянет струйки туши, а «Соскоб» оставит царапины. Оба инструмента можно пробовать прямо на образце.</p>
+      <p><b>Вернись к рисунку.</b> Кнопка «К рисунку» появится, если открыть образец во время работы. Отмена вернёт даже очищенный лист.</p>
+      <p><b>Сохрани работу.</b> Скачай прозрачный PNG или векторный SVG через «Экспорт». Черновик хранится только в этом браузере.</p>
       <button class="export-button" type="submit">К листу</button>
     </form>
   </dialog>
@@ -84,13 +75,13 @@
     <section class="desk" aria-label="Рисунок">
       <div class="workbar">
         <div class="sheet-title">
-          <h1 id="sampleName">Росчерк</h1>
+          <h1 id="sampleName">Стриж</h1>
           <span id="sampleTag">Образец</span>
           <button type="button" id="returnDrawing" title="Вернуться к своему рисунку" hidden>К рисунку</button>
-          <button type="button" id="chooseBrush" aria-controls="toolbox">Кисти <span aria-hidden="true">↓</span></button>
+          <button type="button" id="chooseBrush" aria-controls="toolbox"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>Кисти</button>
         </div>
         <div class="drawing-actions" role="group" aria-label="Действия с рисунком">
-          <button type="button" id="replay" title="Показать, как нарисован знак" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Ход пера</span></button>
+          <button type="button" id="replay" title="Показать, как сделан рисунок" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Ход пера</span></button>
           <span class="tool-divider" aria-hidden="true"></span>
           <button type="button" id="undo" class="compact" title="Отменить" aria-label="Отменить"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
           <button type="button" id="redo" class="compact" title="Повторить" aria-label="Повторить"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg></button>
@@ -101,7 +92,7 @@
       <div class="drawing-bed">
         <div class="sheet-frame">
           <span class="register nw" aria-hidden="true"></span><span class="register ne" aria-hidden="true"></span><span class="register sw" aria-hidden="true"></span><span class="register se" aria-hidden="true"></span>
-          <svg id="paper" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Лист для рисования киберсигилов мышью, пальцем или пером">
+          <svg id="paper" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Лист для рисования мышью, пальцем или пером">
 
             <line id="mirrorGuide" x1="500" y1="0" x2="500" y2="1000" stroke="#9b9d91" stroke-dasharray="6 9" stroke-width="1.5" style="display:none" pointer-events="none"/>
             <g id="drawing" pointer-events="none"></g>
@@ -122,117 +113,51 @@
               </g>
             </g>
           </svg>
-          <canvas id="filings" aria-hidden="true" hidden></canvas>
           <div id="drawSurface" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="light-bar" id="lightBar" role="group" aria-label="Свет на стружке" hidden>
-        <button type="button" id="lightPlay" aria-label="Двигать свет" title="Двигать свет" aria-pressed="false">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="light-start" d="M6 3L21 12L6 21Z" fill="currentColor" stroke="none"/><path class="light-stop" d="M8 5V19M16 5V19" stroke-width="4"/></svg>Свет
-        </button>
-        <div class="slider-field light-track">
-          <input type="range" id="lightAngle" aria-label="Угол света на стружке" min="-85" max="85" value="-32" step="1">
+      <div class="inkbar" role="group" aria-label="Настройки туши">
+        <div class="slider-field">
+          <div class="control-cap"><label id="strengthLabel" for="strength">Насыщенность туши</label><output id="strengthValue" for="strength">100%</output></div>
+          <input id="strength" type="range" min="1" max="100" step="1" value="100">
         </div>
-        <button type="button" id="silhouetteLight" aria-pressed="false" title="Показать стружку без бликов и теней">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg>Силуэт
-        </button>
-        <button type="button" id="lightTilt" aria-pressed="false" title="Менять свет наклоном телефона" hidden>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(20 12 12)"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.8H13"/></g></svg>Наклон
-        </button>
-        <button type="button" id="magnetPull" aria-pressed="false" title="Притягивать стружку на листе" aria-describedby="paperHint">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H8V13A4 4 0 0 0 16 13V4H21V13A9 9 0 0 1 3 13Z M3 8H8M16 8H21"/></svg>Магнит
-        </button>
+      </div>
+      <div class="stock">
+        <div class="stock-caption"><span id="stockLabel">Бумага сюань</span><span id="stockSize">Полная проклейка</span></div>
+        <div class="stock-choices" role="group" aria-labelledby="stockLabel" aria-describedby="stockSize">
+          <button type="button" id="fullPaper" aria-pressed="true" title="Полная проклейка. Чёткие линии и капли."><img src="swatches/paper-full.webp" alt="" width="100" height="100">Гладкая</button>
+          <button type="button" id="halfPaper" aria-pressed="false" title="Частичная проклейка"><img src="swatches/paper-half.webp" alt="" width="100" height="100">Мягкая</button>
+          <button type="button" id="rawPaper" aria-pressed="false" title="Без проклейки"><img src="swatches/paper-raw.webp" alt="" width="100" height="100">Впитывающая</button>
+        </div>
       </div>
       <div class="paper-note"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span id="paperHint">Проведи по листу пальцем или мышью. Первый штрих заменит образец.</span><button type="button" id="showGesture" aria-pressed="false" hidden>Показать жест</button></div>
     </section>
     <aside class="toolbox" id="toolbox" aria-label="Инструменты" tabindex="-1">
-      <section class="techniques" aria-labelledby="techniquesHeading">
-        <div class="techniques-caption"><h2 id="techniquesHeading">Фактуры</h2><button type="button" id="tryTexture">На образце</button></div>
-        <div class="texture-modes" role="group" aria-label="Фактуры туши">
-          <button type="button" id="flatMode" aria-pressed="false" aria-describedby="paperHint"><img src="flat.webp" alt="" width="500" height="246"><span>Плотная тушь</span></button>
-          <button type="button" id="magnetMode" aria-pressed="false" aria-label="Магнитная стружка" aria-describedby="paperHint"><img src="magnet.webp?v=16" alt="" width="500" height="228"><span>Магнитная стружка</span></button>
-          <button type="button" id="blowMode" aria-pressed="false" aria-describedby="paperHint"><img src="blow.webp" alt="" width="352" height="160">Выдувание</button>
-          <button type="button" id="waterMode" aria-pressed="false" aria-describedby="paperHint"><img src="water.webp?v=17" alt="" width="352" height="160">Вода</button>
-          <button type="button" id="agateMode" aria-pressed="false" aria-describedby="paperHint"><img src="agate.webp?v=17" alt="" width="352" height="160">Агат</button>
-          <button type="button" id="frostMode" aria-pressed="false" aria-describedby="paperHint"><img src="frost.webp?v=17" alt="" width="352" height="160">Иней</button>
+      <section class="palette" aria-labelledby="paletteTitle">
+        <div class="palette-header">
+          <h2 id="paletteTitle">Кисти и перья</h2>
+          <button type="button" id="tryTexture">Чистый лист</button>
+        </div>
+        <div class="brushes" role="group" aria-labelledby="paletteTitle">
+          <button type="button" id="foldMode" aria-pressed="true" aria-describedby="paperHint"><img src="swatches/fold.webp" width="396" height="144" alt=""><span>Складное перо</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="washiMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/washi.webp" width="396" height="144" alt=""><span>Разбавленная тушь</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="inkMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/ink.webp" width="396" height="144" alt=""><span>Тушь</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="flatMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/flat.webp" width="396" height="144" alt=""><span>Плотная тушь</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="dryMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/dry.webp" width="396" height="144" alt=""><span>Сухое перо</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="viscousMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/viscous.webp" width="396" height="144" alt=""><span>Тягучая тушь</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="blowMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/blow.webp" width="396" height="144" alt=""><span>Выдувание</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="scrapeMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/scrape.webp" width="396" height="144" alt=""><span>Соскоб</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button type="button" id="monotypeMode" aria-pressed="false" aria-describedby="paperHint"><img src="swatches/monotype.webp" width="396" height="144" alt=""><span>Монотипия</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
         </div>
       </section>
-      <section class="settings" id="settings" aria-labelledby="brushHeading">
-        <h2 id="brushHeading">Контурное перо</h2>
-        <div class="nib-window" data-material="ink"><svg id="nibPreview" viewBox="0 0 300 94" preserveAspectRatio="xMidYMid meet" aria-label="Образец штриха"><g id="nibPath"></g></svg></div>
-        <div id="lightStyle" class="paper-field" role="group" aria-label="Освещение стружки" hidden>
-          <span class="paper-label">Освещение стружки</span>
-          <div class="paper-options">
-            <button type="button" id="softLight" aria-pressed="false">Мягкое</button>
-            <button type="button" id="hardLight" aria-pressed="false">Резкое</button>
-            <button type="button" id="mixedLight" aria-pressed="true">Смешанное</button>
-          </div>
-        </div>
-        <div id="inkStyleField" class="paper-field" role="group" aria-label="Материал для коралла и выдувания" hidden>
-          <div class="paper-options">
-            <button type="button" id="naturalStyle" aria-pressed="false">Натуральная тушь</button>
-            <button type="button" id="metalStyle" aria-pressed="true">Жидкий металл</button>
-          </div>
-        </div>
-        <h3 class="brush-label" id="brushList">Кисти и перья</h3>
-        <div class="material-modes" role="group" aria-labelledby="brushList">
-          <button type="button" id="inkMode" aria-pressed="true" aria-describedby="materialHint"><span class="material-dot ink-dot" aria-hidden="true"></span>Тушь</button>
-          <button type="button" id="foldMode" aria-pressed="false" aria-describedby="materialHint"><svg class="material-dot fold-dot" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.7 14.8C5.4 15.1 6.7 8.5 9.5 8.3c1.7.1 1.8 1.9 1.7 2.4 1.6-.7 3.2-3.1 4.8-6.1-.3 2.7-2.7 8-5.3 8.6-1.6.4-2.3-1.4-2.8-1.5-1.6 0-3.5 4-6.2 3.1Z"/><circle cx="16.8" cy="3.1" r="1.05"/><circle cx="18.2" cy="5.6" r=".55"/><circle cx="14.6" cy="2.2" r=".48"/></svg>Складное перо</button>
-          <button type="button" id="viscousMode" aria-pressed="false" aria-describedby="materialHint"><svg class="material-dot fold-dot" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 18C3 2 10 5 19 1C12 8 6 4 5 12Q11 12 18 6Q13 16 1 18Z"/><path d="M4 9Q10 7 15 10" fill="none" stroke="#20201d"/></svg>Тягучая тушь</button>
-          <button type="button" id="monotypeMode" aria-pressed="false" aria-describedby="materialHint"><svg class="material-dot fold-dot" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 20V0H20V20Z"/><path d="M2 18L6 10L12 8L16 2M11 18L6 10L4 4M18 13L12 8L10 3M8 14L16 16" stroke="#e3dece" stroke-width="1.3" fill="none"/></svg>Монотипия</button>
-          <button type="button" id="coralMode" aria-pressed="false" aria-describedby="materialHint"><svg class="material-dot fold-dot" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 20V0H20V20Z"/><path d="M1 13Q2 7 6 9T10 6Q10 2 15 3M4 4L5 3M6 13Q5 18 12 16T17 12Q15 6 12 11L11 12" stroke="#e3dece" stroke-width="2.3" stroke-linecap="round" fill="none"/></svg>Коралл</button>
-          <button type="button" id="washiMode" aria-pressed="false" aria-describedby="materialHint"><span class="material-dot washi-dot" aria-hidden="true"></span>Тушь на впитывающей бумаге</button>
-          <button type="button" id="dryMode" aria-pressed="false" aria-describedby="materialHint"><span class="material-dot dry-dot" aria-hidden="true"></span>Сухое перо</button>
-          <button type="button" id="dipMode" aria-pressed="false" aria-describedby="materialHint"><span class="material-dot dip-dot" aria-hidden="true"></span>Двойные чернила</button>
-          <button type="button" id="sheenMode" aria-pressed="false" aria-describedby="materialHint"><span class="material-dot sheen-dot" aria-hidden="true"></span>Отлив</button>
-          <button type="button" id="chromeMode" aria-pressed="false" aria-describedby="materialHint"><span class="material-dot chrome-dot" aria-hidden="true"></span>Хром</button>
-          <button type="button" id="scrapeMode" aria-pressed="false" aria-describedby="materialHint"><svg class="material-dot fold-dot" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7L19 2L18 8L13 8L7 19L10 9L7 10L1 17L4 10L1 11Z"/><path d="M16 8L11 16L18 8Z"/></svg>Соскоб</button>
-        </div>
-        <div id="paperField" class="paper-field" role="group" aria-labelledby="paperLabel">
-          <span id="paperLabel" class="paper-label">Бумага</span>
-          <div class="paper-options">
-            <button type="button" id="smoothPaper" aria-pressed="true">Гладкая</button>
-            <button type="button" id="absorbentPaper" aria-pressed="false" aria-describedby="materialHint">Впитывающая</button>
-          </div>
-        </div>
-        <div id="dipField" class="dip-field" hidden>
-          <button type="button" id="continuousDip" class="mirror" aria-pressed="true" aria-describedby="materialHint">
-            <span class="inkwell" aria-hidden="true"></span>Непрерывная подача<span class="switch" aria-hidden="true"></span>
-          </button>
-          <button hidden type="button" id="dipNib" class="dip-button" aria-pressed="false" aria-keyshortcuts="D В">
-            <span class="inkwell" aria-hidden="true"></span>
-            <span id="dipLabel">Макнуть перо</span>
-            <kbd aria-hidden="true">D</kbd>
-            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-          </button>
-        </div>
-        <p id="materialHint" class="material-hint" hidden></p>
+      <section class="settings" aria-labelledby="brushHeading">
+        <h2 id="brushHeading">Складное перо</h2>
         <div class="sliders">
           <div class="slider-field"><div class="control-cap"><label id="widthLabel" for="width">Ширина пера</label><output id="widthValue" for="width">24</output></div><input id="width" type="range" min="4" max="72" step="1" value="24" style="--fill:29.4%"></div>
           <div class="slider-field"><div class="control-cap"><label id="edgeLabel" for="edge">Толщина контура</label><output id="edgeValue" for="edge">2,2</output></div><input id="edge" type="range" min="0.6" max="5" step="0.1" value="2.2" style="--fill:36.4%"></div>
           <div class="slider-field" id="grainField"><div class="control-cap"><label id="grainLabel" for="grain">Фактура</label><output id="grainValue" for="grain">72%</output></div><input id="grain" type="range" min="0" max="100" step="1" value="72" style="--fill:72%"></div>
         </div>
         <button type="button" id="mirror" class="mirror" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mirror"/></svg><span>Зеркальный режим</span><span class="switch" aria-hidden="true"></span></button>
-      </section>
-      <section class="samples" aria-labelledby="examplesHeading">
-        <h2 id="examplesHeading">Образцы</h2>
-        <div id="examples" class="examples">
-          <button type="button" data-sample="0" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Лигатура</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="1" aria-pressed="true" class="active"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Росчерк</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="2" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Шип</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="3" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Буква Я</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="4" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Веточка</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="5" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Инициал</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="6" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Стриж</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="7" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Два росчерка</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="8" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Коготь</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="9" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Риф</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="10" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Фактуры</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="11" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Ветер</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="12" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Мазок</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="13" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Поле</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-          <button type="button" data-sample="14" aria-pressed="false"><span class="sample-tile"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span data-sample-name>Гребень</span><span class="sample-select" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
-        </div>
       </section>
     </aside>
   </main>
